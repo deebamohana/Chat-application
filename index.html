@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Simple Chat with Login</title>
+  <style>
+    body { font-family: Arial; margin: 20px; }
+    #loginPage, #chatPage { display: none; }
+
+    #chat {
+      border: 1px solid #ccc;
+      padding: 10px;
+      height: 300px;
+      overflow-y: scroll;
+      margin-bottom: 10px;
+    }
+
+    .msg { margin: 5px 0; }
+    .me { color: blue; }
+  </style>
+</head>
+<body>
+
+  <!-- Login Page -->
+  <div id="loginPage">
+    <h2>Login</h2>
+    <input type="text" id="usernameInput" placeholder="Enter your name" />
+    <button onclick="login()">Login</button>
+  </div>
+
+  <!-- Chat Page -->
+  <div id="chatPage">
+    <h2>Welcome, <span id="displayName"></span>!</h2>
+    <div id="chat"></div>
+    <input type="text" id="msgInput" placeholder="Type a message" />
+    <button onclick="sendMessage()">Send</button>
+  </div>
+
+  <script>
+    const loginPage = document.getElementById('loginPage');
+    const chatPage = document.getElementById('chatPage');
+    const displayName = document.getElementById('displayName');
+    const chat = document.getElementById('chat');
+    const msgInput = document.getElementById('msgInput');
+    const usernameInput = document.getElementById('usernameInput');
+
+    // Show login page initially
+    loginPage.style.display = 'block';
+
+    function login() {
+      const username = usernameInput.value.trim();
+      if (!username) {
+        alert("Please enter your name.");
+        return;
+      }
+
+      // Save username and show chat page
+      displayName.textContent = username;
+      loginPage.style.display = 'none';
+      chatPage.style.display = 'block';
+      msgInput.focus();
+    }
+
+    function sendMessage() {
+      const msg = msgInput.value.trim();
+      if (!msg) return;
+
+      const msgElem = document.createElement('div');
+      msgElem.className = 'msg me';
+      msgElem.textContent = displayName.textContent + ': ' + msg;
+      chat.appendChild(msgElem);
+      msgInput.value = '';
+
+      // Auto scroll
+      chat.scrollTop = chat.scrollHeight;
+    }
+  </script>
+</body>
+</html>
